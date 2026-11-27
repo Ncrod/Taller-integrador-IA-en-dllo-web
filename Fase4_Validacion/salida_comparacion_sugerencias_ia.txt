@@ -1,0 +1,14 @@
+idx 7 id: original=8 | IA sugirió=8 | titulo="El cartógrafo de lluvias" cat=Literatura
+idx 8 codigo: original="LIB009" | IA sugirió=LIB009 | titulo="Los últimos jardines de Alba" cat=Literatura
+idx 10 titulo: original="Fundamentos de redes neuronales aplicadas" | IA sugirió=(no deducible) | titulo="Fundamentos de redes neuronales aplicadas" cat=Ciencia y tecnología
+idx 12 categoria: original="Ciencia y tecnología" | IA sugirió=Ciencia y tecnología / Literatura | titulo="Introducción a la computación cuántica ficticia" cat=Ciencia y tecnología
+idx 14 precio: original=99000 | IA sugirió=99000 | titulo="Energías renovables para ingenieros" cat=Ciencia y tecnología
+idx 15 precio: original=67000 | IA sugirió=(no deducible) | titulo="Pedagogía activa en el aula digital" cat=Educación
+idx 16 stock: original=9 | IA sugirió=0 (probable) | titulo="Matemáticas para el pensamiento crítico" cat=Educación
+idx 18 stockMinimo: original=4 | IA sugirió=2 o 3 | titulo="Didáctica de las ciencias naturales" cat=Educación
+idx 20 isbn: original="9789992190159" | IA sugirió=9789992190159 | titulo="El imperio de las salinas" cat=Historia
+idx 22 isbn: original="9789992348536" | IA sugirió=9789992348536 | titulo="La república de los faroles" cat=Historia
+idx 24 anioPublicacion: original=1998 | IA sugirió=1998 (probable) | titulo="Cartas desde la frontera austral" cat=Historia
+idx 28 autor: original="Cristóbal Espinel Rueda" | IA sugirió=(no deducible) | titulo="El bosque que hablaba bajito" cat=Infantil y juvenil
+idx 30 isbn: original="9789992982051" | IA sugirió=9789992982051 | titulo="El poder de empezar pequeño" cat=Desarrollo personal
+idx 32 codigo: original="LIB033" | IA sugirió=LIB033 | titulo="Disciplina sin drama" cat=Desarrollo personal

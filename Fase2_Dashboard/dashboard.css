@@ -1,0 +1,926 @@
+/* ==========================================================================
+   BookHub · Fase 2 · dashboard.css
+   Mobile-first · Flexbox y CSS Grid · sin frameworks
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta de la landing */
+  --color-green: #1F4D47;
+  --color-terracotta: #B5472F;
+  --color-terracotta-dark: #9A3A25;
+  --color-cream: #FAF7F2;
+  --color-sand: #F1EBE0;
+  --color-ink: #1F2A2E;
+  --color-slate: #5B6468;
+  --color-mustard: #E9B44C;
+  --color-border: #E2D9C8;
+  --color-white: #FFFFFF;
+
+  /* Tipografía */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-h1: 1.75rem;
+  --fs-h2: 1.25rem;
+  --lh-body: 1.6;
+
+  /* Espaciado (escala de 4/8 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+
+  /* Radios y sombras */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(31, 42, 46, 0.06), 0 4px 12px rgba(31, 42, 46, 0.06);
+  --shadow-md: 0 2px 4px rgba(31, 42, 46, 0.08), 0 10px 24px rgba(31, 42, 46, 0.1);
+
+  /* Transiciones y foco */
+  --transition: 180ms ease;
+  --sidebar-transition: 0.3s;
+  --focus-ring: 3px solid var(--color-green);
+  --focus-offset: 3px;
+
+  /* Layout del panel */
+  --admin-topbar-height: 4rem;
+  --admin-sidebar-width: 16rem;
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --fs-h1: 2.25rem;
+    --fs-h2: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* --------------------------------------------------------------------------
+   3. Utilidades
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 1000;
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-green);
+  color: var(--color-cream);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+  outline-color: var(--color-mustard);
+}
+
+/* --------------------------------------------------------------------------
+   4. Botones
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+}
+
+.button svg {
+  flex: none;
+}
+
+.button-primary {
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+}
+
+.button-primary:hover {
+  background-color: var(--color-terracotta-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.button-secondary {
+  background-color: transparent;
+  border-color: var(--color-green);
+  color: var(--color-green);
+}
+
+.button-secondary:hover {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+}
+
+/* --------------------------------------------------------------------------
+   5. Logotipo
+   -------------------------------------------------------------------------- */
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo-book {
+  font-weight: 500;
+}
+
+.logo-hub {
+  font-weight: 700;
+}
+
+.topbar-logo {
+  color: var(--color-green);
+}
+
+.topbar-logo .logo-hub {
+  color: var(--color-terracotta);
+}
+
+/* --------------------------------------------------------------------------
+   6. Barra superior y botón hamburguesa
+   -------------------------------------------------------------------------- */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--admin-topbar-height);
+  padding-inline: var(--space-4);
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--sidebar-transition) ease;
+}
+
+.menu-toggle:hover {
+  background-color: var(--color-sand);
+}
+
+.menu-toggle-icon {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.topbar-label {
+  display: none;
+  color: var(--color-slate);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.user-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--color-green);
+  border-radius: 50%;
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* En móvil el nombre solo queda para lectores de pantalla */
+.user-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   7. Sidebar (panel lateral en móvil, fijo en escritorio)
+   -------------------------------------------------------------------------- */
+.admin-sidebar {
+  position: fixed;
+  top: var(--admin-topbar-height);
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: min(var(--admin-sidebar-width), 85vw);
+  padding: var(--space-5) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-green);
+  color: var(--color-sand);
+
+  /* Cerrado: fuera de pantalla y fuera del orden de tabulación */
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--sidebar-transition) ease,
+    visibility 0s linear var(--sidebar-transition);
+}
+
+.admin-sidebar.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--sidebar-transition) ease, visibility 0s;
+}
+
+.admin-sidebar :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* En móvil el logo ya está en la barra superior */
+.admin-sidebar-brand {
+  display: none;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.sidebar-group-title {
+  margin-bottom: var(--space-2);
+  padding-inline: var(--space-3);
+  color: var(--color-mustard);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-sand);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.sidebar-link svg {
+  flex: none;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(250, 247, 242, 0.08);
+  color: var(--color-white);
+}
+
+.sidebar-link[aria-current="page"] {
+  background-color: rgba(250, 247, 242, 0.14);
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.sidebar-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0;
+  width: 3px;
+  background-color: var(--color-mustard);
+  border-radius: var(--radius-pill);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(250, 247, 242, 0.22);
+}
+
+/* Fondo atenuado detrás del menú abierto (no cubre la barra superior) */
+body::after {
+  content: "";
+  position: fixed;
+  top: var(--admin-topbar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  background-color: rgba(31, 42, 46, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--sidebar-transition) ease,
+    visibility 0s linear var(--sidebar-transition);
+}
+
+body.sidebar-open::after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--sidebar-transition) ease, visibility 0s;
+}
+
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   8. Contenido principal
+   -------------------------------------------------------------------------- */
+.admin-main {
+  padding: var(--space-6) var(--space-4) var(--space-9);
+}
+
+.admin-content {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.page-header {
+  margin-bottom: var(--space-7);
+}
+
+.page-title {
+  margin-bottom: var(--space-2);
+  color: var(--color-green);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+}
+
+.page-welcome {
+  max-width: 40rem;
+  color: var(--color-slate);
+}
+
+.section-title {
+  margin-bottom: var(--space-4);
+  color: var(--color-green);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   9. Acciones rápidas
+   -------------------------------------------------------------------------- */
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.quick-actions .button {
+  width: 100%;
+}
+
+@media (min-width: 30rem) {
+  .quick-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .quick-actions .button {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Tarjetas KPI
+   -------------------------------------------------------------------------- */
+.kpi-section {
+  margin-top: var(--space-8);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kpi-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: var(--color-sand);
+  border-radius: var(--radius-md);
+  color: var(--color-green);
+}
+
+.kpi-title {
+  color: var(--color-slate);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.kpi-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-ink);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-unit {
+  color: var(--color-slate);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.kpi-description {
+  color: var(--color-slate);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.kpi-card-warning {
+  border-color: var(--color-mustard);
+}
+
+.kpi-card-warning .kpi-icon {
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+.kpi-badge {
+  align-self: flex-start;
+  padding: 0.125rem 0.625rem;
+  background-color: var(--color-mustard);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (min-width: 40rem) {
+  .kpi-card {
+    padding: var(--space-6);
+  }
+
+  .kpi-value {
+    font-size: 2.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Tabla de libros
+   -------------------------------------------------------------------------- */
+.table-section {
+  margin-top: var(--space-8);
+}
+
+.table-hint {
+  margin-bottom: var(--space-2);
+  color: var(--color-slate);
+  font-size: 0.875rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: collapse;
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.data-table-caption {
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  caption-side: top;
+}
+
+.data-table-title {
+  display: block;
+  color: var(--color-green);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.data-table-description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--color-slate);
+  font-size: 0.875rem;
+}
+
+.data-table thead th {
+  padding: 0.875rem var(--space-4);
+  background-color: var(--color-sand);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table tbody th,
+.data-table tbody td {
+  padding: 0.875rem var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table tbody th[scope="row"] {
+  color: var(--color-green);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell-title {
+  min-width: 11rem;
+  font-weight: 600;
+}
+
+.data-table .col-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--color-cream);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-sand);
+}
+
+/* Badges de estado: texto + color (nunca solo color) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+
+/* Verde tinta + crema: 8,89:1 */
+.badge-available {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+}
+
+/* Mostaza + tinta: 7,77:1 */
+.badge-low {
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+/* Terracota oscuro + blanco: 6,99:1 */
+.badge-out {
+  background-color: var(--color-terracotta-dark);
+  color: var(--color-white);
+}
+
+.table-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.table-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  background-color: transparent;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.table-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.table-button-edit {
+  color: var(--color-green);
+}
+
+.table-button-edit:hover {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+}
+
+.table-button-delete {
+  color: var(--color-terracotta-dark);
+}
+
+.table-button-delete:hover {
+  background-color: var(--color-terracotta-dark);
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   12. Pantallas medianas
+   -------------------------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .admin-topbar {
+    padding-inline: var(--space-6);
+  }
+
+  .admin-main {
+    padding-inline: var(--space-6);
+  }
+
+  .user-name {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    color: var(--color-ink);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    white-space: normal;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Escritorio: sidebar fijo y siempre visible
+   -------------------------------------------------------------------------- */
+@media (min-width: 60rem) {
+  .menu-toggle,
+  .topbar-logo {
+    display: none;
+  }
+
+  .topbar-label {
+    display: block;
+  }
+
+  .admin-topbar,
+  .admin-main {
+    margin-left: var(--admin-sidebar-width);
+  }
+
+  .admin-main {
+    padding: var(--space-7) var(--space-7) var(--space-9);
+  }
+
+  .admin-sidebar {
+    top: 0;
+    width: var(--admin-sidebar-width);
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .admin-sidebar-brand {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    color: var(--color-cream);
+    font-size: 1.75rem;
+  }
+
+  .admin-sidebar-brand .logo-hub {
+    color: var(--color-mustard);
+  }
+
+  body::after {
+    display: none;
+  }
+
+  body.sidebar-open {
+    overflow: visible;
+  }
+}
+
+/* El aviso de desplazamiento sobra cuando la tabla cabe completa */
+@media (min-width: 80rem) {
+  .table-hint {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Movimiento reducido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+JSON.parse manuales: 5 registros
+JSON.parse IA: 30 registros
+libros.json: 35 registros
+Problemas: ninguno
+Por categoría: {
+  Literatura: 6,
+  'Ciencia y tecnología': 6,
+  'Infantil y juvenil': 6,
+  Historia: 6,
+  'Desarrollo personal': 6,
+  'Educación': 5
+}
+Por estado: { Disponible: 18, 'Stock bajo': 10, Agotado: 7 }
+Inactivos (activo=false): [ 10, 19, 34 ]

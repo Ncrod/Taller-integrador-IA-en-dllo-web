@@ -1,0 +1,4 @@
+Entrada que no es arreglo: [{"indice":null,"id":null,"campo":"lista","descripcion":"La entrada debe ser un arreglo de libros, pero se recibió object."}]
+Arreglo vacío: []
+Elemento null: [{"indice":0,"id":null,"campo":"registro","descripcion":"El elemento debe ser un objeto, pero se recibió null."}]
+Libro vacío {}: 12 errores (uno por campo faltante)

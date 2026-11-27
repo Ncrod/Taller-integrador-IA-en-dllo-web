@@ -1,0 +1,4 @@
+Archivo: libros_corregido.json
+Registros: 35
+
+Validación exitosa: no se encontraron errores (0 errores).

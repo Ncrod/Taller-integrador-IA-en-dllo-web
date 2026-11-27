@@ -1,0 +1,4 @@
+Errores sembrados:   16
+Errores detectados:  16
+Sembrados NO detectados: ninguno
+Detectados que no se sembraron (falsos positivos): ninguno

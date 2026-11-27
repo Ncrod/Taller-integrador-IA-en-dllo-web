@@ -1,0 +1,21 @@
+Archivo: libros_con_errores.json
+Registros: 35
+
+1. Índice 7 (ID 7) | Campo "id": ID duplicado; ya se usa en el índice 6.
+2. Índice 8 (ID 9) | Campo "codigo": Debe cumplir el patrón LIB seguido de tres dígitos (ej. LIB006); se recibió "LIB9".
+3. Índice 10 (ID 11) | Campo "titulo": No puede estar vacío.
+4. Índice 12 (ID 13) | Campo "categoria": Categoría no válida ("Ficcion"). Valores permitidos: Literatura, Ciencia y tecnología, Educación, Historia, Infantil y juvenil, Desarrollo personal.
+5. Índice 14 (ID 15) | Campo "precio": Debe ser un entero positivo; se recibió "99000".
+6. Índice 15 (ID 16) | Campo "precio": Debe ser un entero positivo; se recibió 0.
+7. Índice 16 (ID 17) | Campo "stock": Debe ser un entero mayor o igual a cero; se recibió -3.
+8. Índice 18 (ID 19) | Campo "stockMinimo": Debe ser un entero mayor o igual a cero; se recibió 2.5.
+9. Índice 20 (ID 21) | Campo "isbn": Debe ser un texto de exactamente 13 dígitos; se recibió "978999219015".
+10. Índice 22 (ID 23) | Campo "isbn": ISBN duplicado; ya se usa en el índice 21.
+11. Índice 24 (ID 25) | Campo "anioPublicacion": Debe ser un entero entre 1450 y 2026; se recibió 2031.
+12. Índice 26 (ID 27) | Campo "activo": Debe ser un booleano real (true o false); se recibió "true" (tipo string).
+13. Índice 28 (ID 29) | Campo "autor": La longitud debe estar entre 3 y 80 caracteres; tiene 2.
+14. Índice 30 (ID 31) | Campo "isbn": El dígito de control ISBN-13 es incorrecto (9789992982052).
+15. Índice 32 (ID 33) | Campo "codigo": Código duplicado; ya se usa en el índice 31.
+16. Índice 33 (ID 34) | Campo "estado": Campo inesperado (el estado se calcula en la aplicación y no debe estar en el dataset).
+
+Resumen: 16 error(es) encontrado(s) en 16 libro(s).

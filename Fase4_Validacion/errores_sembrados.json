@@ -1,0 +1,82 @@
+[
+  {
+    "indice": 7,
+    "campo": "id",
+    "nota": "ID repetido (igual al del índice 6)"
+  },
+  {
+    "indice": 8,
+    "campo": "codigo",
+    "nota": "Código con formato incorrecto"
+  },
+  {
+    "indice": 10,
+    "campo": "titulo",
+    "nota": "Título vacío"
+  },
+  {
+    "indice": 12,
+    "campo": "categoria",
+    "nota": "Categoría fuera de la lista válida"
+  },
+  {
+    "indice": 14,
+    "campo": "precio",
+    "nota": "Precio como texto en lugar de número"
+  },
+  {
+    "indice": 15,
+    "campo": "precio",
+    "nota": "Precio igual a cero"
+  },
+  {
+    "indice": 16,
+    "campo": "stock",
+    "nota": "Stock negativo"
+  },
+  {
+    "indice": 18,
+    "campo": "stockMinimo",
+    "nota": "Stock mínimo decimal"
+  },
+  {
+    "indice": 20,
+    "campo": "isbn",
+    "nota": "ISBN de 12 dígitos"
+  },
+  {
+    "indice": 22,
+    "campo": "isbn",
+    "nota": "ISBN duplicado (igual al del índice 21)"
+  },
+  {
+    "indice": 24,
+    "campo": "anioPublicacion",
+    "nota": "Año fuera de rango (> 2026)"
+  },
+  {
+    "indice": 26,
+    "campo": "activo",
+    "nota": "activo como texto en lugar de booleano"
+  },
+  {
+    "indice": 28,
+    "campo": "autor",
+    "nota": "Autor con menos de 3 caracteres"
+  },
+  {
+    "indice": 30,
+    "campo": "isbn",
+    "nota": "ISBN con dígito de control incorrecto"
+  },
+  {
+    "indice": 32,
+    "campo": "codigo",
+    "nota": "Código duplicado (igual al del índice 31)"
+  },
+  {
+    "indice": 33,
+    "campo": "estado",
+    "nota": "Campo estado que no debe existir en el dataset"
+  }
+]

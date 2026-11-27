@@ -1,0 +1,4 @@
+Archivo: ..\Fase3_Dataset\libros.json
+Registros: 35
+
+Validación exitosa: no se encontraron errores (0 errores).
